@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Deploy machine learning models at scale with MLOps best practices. Learn containerization, model serving, monitoring, and CI/CD for ML systems.">
+    <meta name="keywords" content="MLOps, machine learning, deployment, Docker, Kubernetes, model serving, PyTorch, Mahdi Ghofran">
+    <meta name="author" content="Mahdi Ghofran">
+    <link rel="canonical" href="https://mahdighofran.ir/blog/mlops-deployment/">
+    <title>Deploying ML Models at Scale | Mahdi Ghofran</title>
+    
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .blog-content { max-width: 800px; margin: 0 auto; }
+        .blog-content h2 { margin-top: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        .blog-content h3 { margin-top: 1.5rem; color: var(--accent-color); }
+        .blog-content pre { background: var(--code-bg); padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        .blog-content ul, .blog-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content blockquote { border-left: 4px solid var(--accent-color); padding: 1rem; margin: 1rem 0; background: var(--bg-tertiary); border-radius: 0 8px 8px 0; }
+        .blog-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; color: var(--text-muted); }
+        .blog-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+        .blog-tags span { background: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; }
+        .author-box { display: flex; gap: 1rem; align-items: center; background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; }
+        .author-box img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../../" aria-label="Mahdi Ghofran - Home">MG</a></div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../">Home</a></li>
+                <li><a href="../../about.html">About</a></li>
+                <li><a href="../../blog.html" class="active">Blog</a></li>
+                <li><a href="../../projects.html">Projects</a></li>
+                <li><a href="../../resume.html">Resume</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="blog-content">
+            <header>
+                <a href="../../blog.html" style="color: var(--accent-color);">← Back to Blog</a>
+                <h1 style="margin-top: 1rem;">Deploying ML Models at Scale: A Practical MLOps Guide</h1>
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar"></i> November 16, 2024</span>
+                    <span><i class="fas fa-clock"></i> 12 min read</span>
+                    <span><i class="fas fa-user"></i> Mahdi Ghofran</span>
+                </div>
+                <div class="blog-tags">
+                    <span>MLOps</span>
+                    <span>Machine Learning</span>
+                    <span>Docker</span>
+                    <span>Kubernetes</span>
+                </div>
+            </header>
+
+            <section>
+                <h2>The ML Deployment Challenge</h2>
+                <p>
+                    Training a model in a Jupyter notebook is the easy part. The real challenge? Getting that 
+                    model into production where it can serve predictions reliably, scale under load, and be 
+                    updated without downtime. This is where MLOps comes in.
+                </p>
+                <p>
+                    In my work on medical video analytics, I've learned that the gap between a working prototype 
+                    and a production system is vast. This guide shares the practices that have worked for me.
+                </p>
+            </section>
+
+            <section>
+                <h2>Model Serving Architecture</h2>
+                <h3>Option 1: REST API with FastAPI</h3>
+                <pre><code># model_server.py
+from fastapi import FastAPI, UploadFile
+import torch
+from PIL import Image
+import io
+
+app = FastAPI()
+model = torch.jit.load("model.pt")
+model.eval()
+
+@app.post("/predict")
+async def predict(file: UploadFile):
+    image_bytes = await file.read()
+    image = Image.open(io.BytesIO(image_bytes))
+    tensor = preprocess(image)
+    
+    with torch.no_grad():
+        prediction = model(tensor)
+    
+    return {"prediction": prediction.tolist()}</code></pre>
+
+                <h3>Option 2: TorchServe for Production</h3>
+                <pre><code># Package model for TorchServe
+torch-model-archiver \
+  --model-name my_model \
+  --version 1.0 \
+  --model-file model.py \
+  --serialized-file model.pt \
+  --handler image_classifier
+
+# Start TorchServe
+torchserve --start \
+  --model-store model_store \
+  --models my_model=my_model.mar</code></pre>
+            </section>
+
+            <section>
+                <h2>Containerizing ML Models</h2>
+                <pre><code># Dockerfile for ML service
+FROM python:3.11-slim
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy model and code
+COPY model.pt .
+COPY app/ ./app/
+
+# Run as non-root
+RUN useradd -m appuser
+USER appuser
+
+EXPOSE 8000
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]</code></pre>
+            </section>
+
+            <section>
+                <h2>Model Versioning & Registry</h2>
+                <p>
+                    Every model should be versioned and stored in a registry. MLflow is my tool of choice:
+                </p>
+                <pre><code>import mlflow
+
+# Log model with metrics
+with mlflow.start_run():
+    mlflow.log_param("learning_rate", 0.001)
+    mlflow.log_metric("accuracy", 0.95)
+    mlflow.pytorch.log_model(model, "model")
+
+# Load model for serving
+model_uri = "models:/my_model/Production"
+model = mlflow.pytorch.load_model(model_uri)</code></pre>
+            </section>
+
+            <section>
+                <h2>Monitoring in Production</h2>
+                <p>ML models can fail silently through data drift. Monitor these metrics:</p>
+                <ul>
+                    <li><strong>Latency:</strong> Prediction response times</li>
+                    <li><strong>Throughput:</strong> Requests per second</li>
+                    <li><strong>Error rates:</strong> Failed predictions</li>
+                    <li><strong>Data drift:</strong> Input distribution changes</li>
+                    <li><strong>Model drift:</strong> Prediction quality degradation</li>
+                </ul>
+                <pre><code># Prometheus metrics for ML
+from prometheus_client import Counter, Histogram
+
+PREDICTIONS = Counter('predictions_total', 'Total predictions')
+LATENCY = Histogram('prediction_latency_seconds', 'Prediction latency')
+
+@LATENCY.time()
+def predict(input_data):
+    PREDICTIONS.inc()
+    return model(input_data)</code></pre>
+            </section>
+
+            <section>
+                <h2>CI/CD for ML</h2>
+                <pre><code># .github/workflows/ml-pipeline.yml
+name: ML Pipeline
+
+on:
+  push:
+    paths:
+      - 'models/**'
+      - 'training/**'
+
+jobs:
+  train-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Train model
+        run: python training/train.py
+      
+      - name: Evaluate model
+        run: python training/evaluate.py
+      
+      - name: Build and push Docker image
+        run: |
+          docker build -t myregistry/ml-service:${{ github.sha }} .
+          docker push myregistry/ml-service:${{ github.sha }}
+      
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl set image deployment/ml-service \
+            ml-service=myregistry/ml-service:${{ github.sha }}</code></pre>
+            </section>
+
+            <section>
+                <h2>Key Takeaways</h2>
+                <blockquote>
+                    MLOps is DevOps for machine learning. The same principles apply: automate everything, 
+                    version everything, monitor everything. The unique challenge is that ML systems can fail 
+                    in ways traditional software doesn't — data drift, model degradation, silent accuracy drops. 
+                    Build observability into your ML systems from day one.
+                </blockquote>
+            </section>
+
+            <div class="author-box">
+                <img src="../../assets/images/profile.jpg" alt="Mahdi Ghofran">
+                <div>
+                    <strong>Written by Mahdi Ghofran</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--text-secondary);">
+                        DevOps Engineer building ML pipelines for medical AI applications.
+                    </p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 By Mahdi Ghofran | مهدی غفران</p>
+            <div class="footer-links">
+                <a href="https://github.com/MahdiGhofran" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <span>•</span>
+                <a href="https://www.linkedin.com/in/mahdi-ghofran-997658390/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <span>•</span>
+                <a href="https://t.me/mahdi_ghofran" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/theme.js"></script>
+</body>
+</html>
+
+
+

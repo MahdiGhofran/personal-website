@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+    
+    <!-- Homepage - Highest Priority -->
+    <url>
+        <loc>https://mahdighofran.ir/</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>1.0</priority>
+        <image:image>
+            <image:loc>https://mahdighofran.ir/assets/images/profile.jpg</image:loc>
+            <image:title>Mahdi Ghofran - DevOps Engineer</image:title>
+        </image:image>
+    </url>
+    
+    <!-- About Page -->
+    <url>
+        <loc>https://mahdighofran.ir/about.html</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- Blog Page -->
+    <url>
+        <loc>https://mahdighofran.ir/blog.html</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- Projects Page -->
+    <url>
+        <loc>https://mahdighofran.ir/projects.html</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    
+    <!-- Resume Page -->
+    <url>
+        <loc>https://mahdighofran.ir/resume.html</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Contact Page -->
+    <url>
+        <loc>https://mahdighofran.ir/contact.html</loc>
+        <lastmod>2024-11-25</lastmod>
+        <changefreq>yearly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    
+    <!-- Blog Posts - Individual Articles -->
+    
+    <!-- Frontend Architecture -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/frontend-architecture/</loc>
+        <lastmod>2024-11-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Backend Architecture -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/backend-architecture/</loc>
+        <lastmod>2024-11-24</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- LPIC Linux Administration -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/lpic-linux-administration/</loc>
+        <lastmod>2024-11-22</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- GitHub Actions CI/CD -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/github-actions-cicd/</loc>
+        <lastmod>2024-11-20</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Docker Best Practices -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/docker-best-practices/</loc>
+        <lastmod>2024-11-18</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- MLOps Deployment -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/mlops-deployment/</loc>
+        <lastmod>2024-11-16</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- ROS2 Getting Started -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/ros2-getting-started/</loc>
+        <lastmod>2024-11-15</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- PLC Automation -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/plc-automation/</loc>
+        <lastmod>2024-11-14</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+    <!-- Edge AI Jetson -->
+    <url>
+        <loc>https://mahdighofran.ir/blog/edge-ai-jetson/</loc>
+        <lastmod>2024-11-12</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    
+</urlset>

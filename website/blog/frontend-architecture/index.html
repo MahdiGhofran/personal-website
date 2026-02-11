@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete guide to modern frontend architecture patterns: Feature-Sliced Design, Atomic Design, component architecture, state management, and scalable UI development practices.">
+    <meta name="keywords" content="frontend architecture, Feature-Sliced Design, Atomic Design, React, Vue, state management, UI architecture, Mahdi Ghofran">
+    <meta name="author" content="Mahdi Ghofran">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://mahdighofran.ir/blog/frontend-architecture/">
+    
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Modern Frontend Architecture: Building Scalable UI Applications">
+    <meta property="og:description" content="Master frontend architecture patterns for building maintainable, scalable client-side applications.">
+    
+    <title>Modern Frontend Architecture Guide | Mahdi Ghofran</title>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "Modern Frontend Architecture: Building Scalable UI Applications",
+      "description": "Complete guide to frontend architecture patterns including Feature-Sliced Design and Atomic Design.",
+      "author": {"@type": "Person", "name": "Mahdi Ghofran", "@id": "https://mahdighofran.ir/#person"},
+      "datePublished": "2024-11-24",
+      "dateModified": "2024-11-25",
+      "articleSection": "Software Architecture",
+      "keywords": ["frontend", "architecture", "React", "FSD", "Atomic Design"]
+    }
+    </script>
+    
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .blog-content { max-width: 800px; margin: 0 auto; }
+        .blog-content h2 { margin-top: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        .blog-content h3 { margin-top: 1.5rem; color: var(--accent-color); }
+        .blog-content pre { background: var(--code-bg); padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        .blog-content code { font-family: 'Courier New', monospace; }
+        .blog-content ul, .blog-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content blockquote { border-left: 4px solid var(--accent-color); padding-left: 1rem; margin: 1rem 0; font-style: italic; background: var(--bg-tertiary); padding: 1rem; border-radius: 0 8px 8px 0; }
+        .blog-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; color: var(--text-muted); }
+        .blog-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+        .blog-tags span { background: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; }
+        .arch-diagram { background: var(--bg-secondary); border: 2px solid var(--border-color); padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0; font-family: monospace; white-space: pre; overflow-x: auto; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        .comparison-table th, .comparison-table td { border: 1px solid var(--border-color); padding: 0.75rem; text-align: left; }
+        .comparison-table th { background: var(--bg-tertiary); }
+        .toc { background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; margin-bottom: 2rem; }
+        .toc h4 { margin-bottom: 1rem; }
+        .toc ul { list-style: none; margin: 0; }
+        .toc li { margin-bottom: 0.5rem; }
+        .pattern-box { background: var(--bg-secondary); border-left: 4px solid var(--accent-color); padding: 1rem 1.5rem; margin: 1rem 0; border-radius: 0 8px 8px 0; }
+        .pattern-box h4 { color: var(--accent-color); margin-bottom: 0.5rem; }
+        .author-box { display: flex; gap: 1rem; align-items: center; background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; }
+        .author-box img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../../" aria-label="Mahdi Ghofran - Home">MG</a></div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../">Home</a></li>
+                <li><a href="../../about.html">About</a></li>
+                <li><a href="../../blog.html" class="active">Blog</a></li>
+                <li><a href="../../projects.html">Projects</a></li>
+                <li><a href="../../resume.html">Resume</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="blog-content">
+            <header>
+                <a href="../../blog.html" style="color: var(--accent-color);">← Back to Blog</a>
+                <h1 style="margin-top: 1rem;">Modern Frontend Architecture: Building Scalable UI Applications</h1>
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar"></i> November 24, 2024</span>
+                    <span><i class="fas fa-clock"></i> 18 min read</span>
+                    <span><i class="fas fa-user"></i> Mahdi Ghofran</span>
+                </div>
+                <div class="blog-tags">
+                    <span>Frontend</span>
+                    <span>Architecture</span>
+                    <span>React</span>
+                    <span>Design Patterns</span>
+                </div>
+            </header>
+
+            <nav class="toc">
+                <h4>📑 Table of Contents</h4>
+                <ul>
+                    <li><a href="#introduction">1. Why Architecture Matters</a></li>
+                    <li><a href="#common-patterns">2. Common Frontend Patterns</a></li>
+                    <li><a href="#fsd">3. Feature-Sliced Design (FSD)</a></li>
+                    <li><a href="#atomic-design">4. Atomic Design</a></li>
+                    <li><a href="#state-management">5. State Management Architecture</a></li>
+                    <li><a href="#when-to-use">6. When to Use What</a></li>
+                    <li><a href="#real-example">7. Real-World Implementation</a></li>
+                </ul>
+            </nav>
+
+            <section id="introduction">
+                <h2>Why Frontend Architecture Matters</h2>
+                <p>
+                    Here's a confession: early in my career, I thought frontend architecture was overkill. 
+                    "It's just UI code," I told myself. "How complicated can it get?"
+                </p>
+                <p>
+                    Then I worked on a React application with 200+ components, no clear structure, and state 
+                    scattered everywhere. Finding where a feature lived was like archaeology. Adding new features 
+                    meant breaking existing ones. Testing was nearly impossible.
+                </p>
+                <p>
+                    Good frontend architecture isn't about following trendy patterns — it's about creating systems 
+                    that your team can understand, maintain, and scale. In this guide, I'll share the architectural 
+                    approaches that have transformed how I build frontend applications.
+                </p>
+            </section>
+
+            <section id="common-patterns">
+                <h2>Common Frontend Architecture Patterns</h2>
+                
+                <h3>The Traditional Approach (Type-Based)</h3>
+                <p>Most projects start here — organizing by file type:</p>
+                <pre><code>src/
+├── components/
+│   ├── Button.tsx
+│   ├── Header.tsx
+│   └── UserCard.tsx
+├── hooks/
+│   ├── useAuth.ts
+│   └── useUsers.ts
+├── services/
+│   ├── api.ts
+│   └── auth.ts
+├── utils/
+└── pages/</code></pre>
+                
+                <p><strong>Problems:</strong></p>
+                <ul>
+                    <li>As the project grows, folders become dumping grounds</li>
+                    <li>Related code is scattered across the project</li>
+                    <li>Hard to understand feature boundaries</li>
+                    <li>Circular dependencies emerge easily</li>
+                </ul>
+
+                <h3>Feature-Based Architecture</h3>
+                <p>A step up — organizing by feature:</p>
+                <pre><code>src/
+├── features/
+│   ├── auth/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── services/
+│   ├── users/
+│   └── dashboard/
+├── shared/
+│   ├── components/
+│   └── utils/
+└── pages/</code></pre>
+                
+                <p><strong>Better, but:</strong></p>
+                <ul>
+                    <li>No clear rules about dependencies between features</li>
+                    <li>"Shared" folder still becomes a dumping ground</li>
+                    <li>Unclear hierarchy — what can import what?</li>
+                </ul>
+            </section>
+
+            <section id="fsd">
+                <h2>Feature-Sliced Design (FSD)</h2>
+                <p>
+                    Feature-Sliced Design is an architectural methodology that I've adopted for complex frontend 
+                    applications. It provides clear rules about code organization and dependencies.
+                </p>
+
+                <h3>The Layer Structure</h3>
+                <div class="arch-diagram">
+┌─────────────────────────────────────────────────┐
+│  app        → Application initialization        │
+├─────────────────────────────────────────────────┤
+│  processes  → Complex cross-page scenarios      │
+├─────────────────────────────────────────────────┤
+│  pages      → Full page components              │
+├─────────────────────────────────────────────────┤
+│  widgets    → Large composite UI blocks         │
+├─────────────────────────────────────────────────┤
+│  features   → User interactions & actions       │
+├─────────────────────────────────────────────────┤
+│  entities   → Business entities (User, Order)   │
+├─────────────────────────────────────────────────┤
+│  shared     → Reusable utilities & UI kit       │
+└─────────────────────────────────────────────────┘
+
+Dependencies flow DOWNWARD only!
+(app can import from all, shared imports from none)
+                </div>
+
+                <h3>FSD Project Structure</h3>
+                <pre><code>src/
+├── app/                    # App initialization
+│   ├── providers/         # Context providers
+│   ├── router/            # Route configuration
+│   └── styles/            # Global styles
+│
+├── processes/             # Complex workflows
+│   └── checkout-flow/
+│
+├── pages/                 # Page components
+│   ├── home/
+│   ├── dashboard/
+│   └── user-profile/
+│
+├── widgets/               # Composite UI blocks
+│   ├── header/
+│   ├── sidebar/
+│   └── user-table/
+│
+├── features/              # User features
+│   ├── auth/
+│   │   ├── ui/           # Feature-specific UI
+│   │   ├── model/        # State & logic
+│   │   └── api/          # API calls
+│   ├── create-post/
+│   └── toggle-theme/
+│
+├── entities/              # Business entities
+│   ├── user/
+│   │   ├── ui/           # UserCard, UserAvatar
+│   │   ├── model/        # Types, store
+│   │   └── api/          # User API
+│   ├── post/
+│   └── comment/
+│
+└── shared/                # Shared code
+    ├── ui/               # UI kit
+    ├── lib/              # Utilities
+    ├── api/              # API client
+    └── config/           # Constants</code></pre>
+
+                <h3>The Golden Rule</h3>
+                <blockquote>
+                    A module can only import from layers below it. Features cannot import from other features. 
+                    Entities cannot import from entities. This prevents circular dependencies and creates 
+                    predictable code flow.
+                </blockquote>
+
+                <h3>When to Use FSD</h3>
+                <ul>
+                    <li>Medium to large applications (20+ features)</li>
+                    <li>Teams with 3+ frontend developers</li>
+                    <li>Long-term projects that will evolve</li>
+                    <li>Applications with complex business logic</li>
+                </ul>
+            </section>
+
+            <section id="atomic-design">
+                <h2>Atomic Design</h2>
+                <p>
+                    While FSD organizes by business features, Atomic Design organizes UI components by complexity. 
+                    I often combine both — FSD for overall structure, Atomic Design for the <code>shared/ui</code> layer.
+                </p>
+
+                <h3>The Atomic Hierarchy</h3>
+                <div class="arch-diagram">
+Pages      →  Complete pages (HomePage, Dashboard)
+    ↑
+Templates  →  Page layouts without data
+    ↑
+Organisms  →  Complex components (Header, Form, Card)
+    ↑
+Molecules  →  Simple component groups (SearchBar, NavItem)
+    ↑
+Atoms      →  Basic building blocks (Button, Input, Text)
+                </div>
+
+                <h3>Atomic Design Structure</h3>
+                <pre><code>shared/ui/
+├── atoms/
+│   ├── Button/
+│   │   ├── Button.tsx
+│   │   ├── Button.styles.ts
+│   │   └── Button.test.tsx
+│   ├── Input/
+│   ├── Text/
+│   └── Icon/
+│
+├── molecules/
+│   ├── SearchBar/        # Input + Button + Icon
+│   ├── FormField/        # Label + Input + Error
+│   └── NavItem/          # Icon + Text + Badge
+│
+├── organisms/
+│   ├── Header/           # Logo + Nav + SearchBar + UserMenu
+│   ├── LoginForm/        # Multiple FormFields + Button
+│   └── DataTable/        # Complex table with sorting, filtering
+│
+└── templates/
+    ├── DashboardLayout/
+    └── AuthLayout/</code></pre>
+
+                <h3>Atoms Example</h3>
+                <pre><code>// atoms/Button/Button.tsx
+interface ButtonProps {
+  variant: 'primary' | 'secondary' | 'ghost';
+  size: 'sm' | 'md' | 'lg';
+  isLoading?: boolean;
+  children: React.ReactNode;
+  onClick?: () => void;
+}
+
+export const Button: React.FC&lt;ButtonProps&gt; = ({
+  variant = 'primary',
+  size = 'md',
+  isLoading,
+  children,
+  ...props
+}) => {
+  return (
+    &lt;button
+      className={cn(styles.button, styles[variant], styles[size])}
+      disabled={isLoading}
+      {...props}
+    &gt;
+      {isLoading ? &lt;Spinner /&gt; : children}
+    &lt;/button&gt;
+  );
+};</code></pre>
+
+                <h3>When to Use Atomic Design</h3>
+                <ul>
+                    <li>Building a design system or component library</li>
+                    <li>Teams with dedicated UI/UX designers</li>
+                    <li>Projects requiring consistent UI across products</li>
+                    <li>Combined with FSD for the shared layer</li>
+                </ul>
+            </section>
+
+            <section id="state-management">
+                <h2>State Management Architecture</h2>
+                <p>State management is often where frontend complexity hides. Here's how I think about it:</p>
+
+                <h3>State Categories</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>State Type</th>
+                        <th>Location</th>
+                        <th>Examples</th>
+                    </tr>
+                    <tr>
+                        <td>UI State</td>
+                        <td>Component (useState)</td>
+                        <td>Modal open, input value, hover state</td>
+                    </tr>
+                    <tr>
+                        <td>Server State</td>
+                        <td>React Query / SWR</td>
+                        <td>User data, posts, API responses</td>
+                    </tr>
+                    <tr>
+                        <td>Client State</td>
+                        <td>Zustand / Redux</td>
+                        <td>Theme, sidebar state, cart</td>
+                    </tr>
+                    <tr>
+                        <td>URL State</td>
+                        <td>Router</td>
+                        <td>Current page, filters, search params</td>
+                    </tr>
+                </table>
+
+                <h3>My Recommended Stack</h3>
+                <pre><code>// Server state: React Query
+const { data: users, isLoading } = useQuery({
+  queryKey: ['users'],
+  queryFn: fetchUsers,
+});
+
+// Client state: Zustand (simple, powerful)
+const useStore = create((set) => ({
+  theme: 'light',
+  toggleTheme: () => set((s) => ({ 
+    theme: s.theme === 'light' ? 'dark' : 'light' 
+  })),
+}));
+
+// URL state: React Router
+const [searchParams, setSearchParams] = useSearchParams();
+const page = searchParams.get('page') || '1';</code></pre>
+            </section>
+
+            <section id="when-to-use">
+                <h2>When to Use What</h2>
+                
+                <div class="pattern-box">
+                    <h4>Small Projects (< 10 components)</h4>
+                    <p>Keep it simple. Type-based structure is fine. Don't over-engineer.</p>
+                </div>
+
+                <div class="pattern-box">
+                    <h4>Medium Projects (10-50 components)</h4>
+                    <p>Feature-based organization. Atomic Design for UI components. Consider Zustand for state.</p>
+                </div>
+
+                <div class="pattern-box">
+                    <h4>Large Projects (50+ components, team of 3+)</h4>
+                    <p>Full FSD with Atomic Design for shared/ui. Strict linting rules for imports. 
+                    React Query for server state, Zustand for client state.</p>
+                </div>
+
+                <div class="pattern-box">
+                    <h4>Design System / Component Library</h4>
+                    <p>Pure Atomic Design. Storybook for documentation. Comprehensive testing.</p>
+                </div>
+            </section>
+
+            <section id="real-example">
+                <h2>Real-World Implementation</h2>
+                <p>
+                    In my medical video analytics project, I combined FSD with Atomic Design. Here's a 
+                    simplified view of how a feature is implemented:
+                </p>
+
+                <pre><code>// features/video-analysis/ui/AnalysisPanel.tsx
+import { useAnalysis } from '../model/useAnalysis';
+import { VideoEntity } from '@/entities/video';
+import { Button, Card } from '@/shared/ui';
+
+export const AnalysisPanel: FC&lt;{ videoId: string }&gt; = ({ videoId }) => {
+  const { data, isAnalyzing, startAnalysis } = useAnalysis(videoId);
+  
+  return (
+    &lt;Card&gt;
+      &lt;VideoEntity.Preview id={videoId} /&gt;
+      &lt;Button 
+        onClick={startAnalysis}
+        isLoading={isAnalyzing}
+      &gt;
+        Analyze Video
+      &lt;/Button&gt;
+      {data && &lt;AnalysisResults data={data} /&gt;}
+    &lt;/Card&gt;
+  );
+};
+
+// features/video-analysis/model/useAnalysis.ts
+export const useAnalysis = (videoId: string) => {
+  const { mutate, isPending } = useMutation({
+    mutationFn: () => analysisApi.analyze(videoId),
+  });
+  
+  return {
+    startAnalysis: mutate,
+    isAnalyzing: isPending,
+    // ...
+  };
+};</code></pre>
+
+                <h3>Key Takeaways</h3>
+                <blockquote>
+                    Good architecture is about trade-offs. The best architecture for your project depends on 
+                    team size, project longevity, and complexity. Start simple, refactor when needed, and 
+                    always prioritize code that's easy to understand and modify.
+                </blockquote>
+            </section>
+
+            <div class="author-box">
+                <img src="../../assets/images/profile.jpg" alt="Mahdi Ghofran">
+                <div>
+                    <strong>Written by Mahdi Ghofran</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--text-secondary);">
+                        Software engineer building scalable frontend applications with React and modern architectures.
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--border-color);">
+                <h3>Related Posts</h3>
+                <ul>
+                    <li><a href="../backend-architecture/">Backend Server Architecture Patterns</a></li>
+                    <li><a href="../docker-best-practices/">Docker Best Practices for Production</a></li>
+                </ul>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 By Mahdi Ghofran | مهدی غفران</p>
+            <div class="footer-links">
+                <a href="https://github.com/MahdiGhofran" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a>
+                <span>•</span>
+                <a href="https://www.linkedin.com/in/mahdi-ghofran-997658390/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <span>•</span>
+                <a href="https://t.me/mahdi_ghofran" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i> Telegram</a>
+                <span>•</span>
+                <a href="mailto:mahdi.ghofran.dev@gmail.com"><i class="fas fa-envelope"></i> Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/theme.js"></script>
+</body>
+</html>
+
+
+

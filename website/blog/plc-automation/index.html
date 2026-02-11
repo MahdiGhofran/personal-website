@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Practical guide to industrial automation with PLCs. Learn ladder logic, Siemens TIA Portal, HMI design, and real-world automation applications.">
+    <meta name="keywords" content="PLC, industrial automation, Siemens, TIA Portal, ladder logic, SCADA, HMI, Mahdi Ghofran">
+    <meta name="author" content="Mahdi Ghofran">
+    <link rel="canonical" href="https://mahdighofran.ir/blog/plc-automation/">
+    <title>Industrial Automation with PLC | Mahdi Ghofran</title>
+    
+    <link rel="icon" type="image/x-icon" href="../../assets/images/favicon.ico">
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        .blog-content { max-width: 800px; margin: 0 auto; }
+        .blog-content h2 { margin-top: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; }
+        .blog-content h3 { margin-top: 1.5rem; color: var(--accent-color); }
+        .blog-content pre { background: var(--code-bg); padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+        .blog-content ul, .blog-content ol { margin-left: 1.5rem; margin-bottom: 1rem; }
+        .blog-content li { margin-bottom: 0.5rem; }
+        .blog-content blockquote { border-left: 4px solid var(--accent-color); padding: 1rem; margin: 1rem 0; background: var(--bg-tertiary); border-radius: 0 8px 8px 0; }
+        .blog-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; color: var(--text-muted); }
+        .blog-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0; }
+        .blog-tags span { background: var(--bg-tertiary); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; }
+        .author-box { display: flex; gap: 1rem; align-items: center; background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; margin-top: 2rem; }
+        .author-box img { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+    </style>
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo"><a href="../../" aria-label="Mahdi Ghofran - Home">MG</a></div>
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="../../">Home</a></li>
+                <li><a href="../../about.html">About</a></li>
+                <li><a href="../../blog.html" class="active">Blog</a></li>
+                <li><a href="../../projects.html">Projects</a></li>
+                <li><a href="../../resume.html">Resume</a></li>
+                <li><a href="../../contact.html">Contact</a></li>
+            </ul>
+            <div class="nav-controls">
+                <button id="theme-toggle" aria-label="Toggle theme"><span class="theme-icon">◐</span></button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <article class="blog-content">
+            <header>
+                <a href="../../blog.html" style="color: var(--accent-color);">← Back to Blog</a>
+                <h1 style="margin-top: 1rem;">Industrial Automation with PLCs: A Practical Guide</h1>
+                <div class="blog-meta">
+                    <span><i class="fas fa-calendar"></i> November 14, 2024</span>
+                    <span><i class="fas fa-clock"></i> 20 min read</span>
+                    <span><i class="fas fa-user"></i> Mahdi Ghofran</span>
+                </div>
+                <div class="blog-tags">
+                    <span>PLC</span>
+                    <span>Industrial Automation</span>
+                    <span>Siemens</span>
+                    <span>SCADA</span>
+                </div>
+            </header>
+
+            <section>
+                <h2>What is a PLC?</h2>
+                <p>
+                    A Programmable Logic Controller (PLC) is a ruggedized industrial computer designed for 
+                    controlling manufacturing processes. Unlike regular computers, PLCs are built to withstand 
+                    extreme temperatures, electrical noise, and vibration — the harsh realities of factory floors.
+                </p>
+                <p>
+                    I've worked with PLCs for process control and quality systems, and despite being "old technology," 
+                    they remain the backbone of industrial automation. Understanding PLCs opens doors to manufacturing, 
+                    energy, water treatment, and countless other industries.
+                </p>
+            </section>
+
+            <section>
+                <h2>PLC Programming Languages (IEC 61131-3)</h2>
+                <h3>1. Ladder Diagram (LD)</h3>
+                <p>
+                    The most common language, based on relay logic diagrams. If you can read an electrical 
+                    schematic, you can read ladder logic.
+                </p>
+                <pre><code>// Simple motor control in ladder logic concept
+|----[ START ]----[/STOP]----(MOTOR)-----|
+|                                        |
+|----[ MOTOR ]---------------------------|
+
+// START = Normally open start button
+// STOP = Normally closed stop button
+// MOTOR = Motor contactor output</code></pre>
+
+                <h3>2. Structured Text (ST)</h3>
+                <p>High-level language similar to Pascal — great for complex calculations:</p>
+                <pre><code>// PID Temperature Control in Structured Text
+VAR
+    SetPoint : REAL := 150.0;
+    ProcessValue : REAL;
+    Output : REAL;
+    Error : REAL;
+    Integral : REAL;
+    Kp : REAL := 2.0;
+    Ki : REAL := 0.1;
+END_VAR
+
+Error := SetPoint - ProcessValue;
+Integral := Integral + (Error * ScanTime);
+Output := (Kp * Error) + (Ki * Integral);
+
+// Clamp output
+IF Output > 100.0 THEN
+    Output := 100.0;
+ELSIF Output < 0.0 THEN
+    Output := 0.0;
+END_IF;</code></pre>
+
+                <h3>3. Function Block Diagram (FBD)</h3>
+                <p>Graphical language using blocks — ideal for process control and analog signals.</p>
+            </section>
+
+            <section>
+                <h2>Siemens TIA Portal</h2>
+                <p>
+                    TIA Portal (Totally Integrated Automation) is Siemens' engineering environment for PLCs, 
+                    HMIs, and drives. It's the industry standard for S7-1200 and S7-1500 controllers.
+                </p>
+                <h3>Project Structure</h3>
+                <ul>
+                    <li><strong>Program blocks:</strong> OBs (Organization), FBs (Function Blocks), FCs (Functions), DBs (Data Blocks)</li>
+                    <li><strong>PLC tags:</strong> Global variables for I/O and internal data</li>
+                    <li><strong>HMI screens:</strong> Operator interfaces</li>
+                    <li><strong>Technology objects:</strong> Motion control, PID, counting</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>HMI Design Best Practices</h2>
+                <ul>
+                    <li><strong>Keep it simple:</strong> Operators need to make quick decisions</li>
+                    <li><strong>Use consistent colors:</strong> Green = running, Red = fault, Gray = off</li>
+                    <li><strong>Show alarms prominently:</strong> Critical info should be unmissable</li>
+                    <li><strong>Navigation:</strong> Maximum 3 clicks to any screen</li>
+                    <li><strong>Dark backgrounds:</strong> Easier on eyes for 24/7 operations</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Industrial Communication</h2>
+                <h3>Common Protocols</h3>
+                <ul>
+                    <li><strong>Modbus RTU/TCP:</strong> Simple, widely supported, master-slave</li>
+                    <li><strong>Profinet:</strong> Siemens standard, real-time Ethernet</li>
+                    <li><strong>EtherNet/IP:</strong> Rockwell/Allen-Bradley standard</li>
+                    <li><strong>OPC UA:</strong> Modern, secure, platform-independent</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Safety Considerations</h2>
+                <blockquote>
+                    Industrial automation can kill. Always follow safety standards (ISO 13849, IEC 62443), 
+                    use safety-rated PLCs for critical functions, and never bypass safety interlocks. 
+                    If you're unsure, consult a certified safety engineer.
+                </blockquote>
+            </section>
+
+            <section>
+                <h2>Getting Started</h2>
+                <ol>
+                    <li><strong>Simulation first:</strong> Use PLCSIM in TIA Portal before touching real hardware</li>
+                    <li><strong>Start with ladder:</strong> It's the most readable for maintenance teams</li>
+                    <li><strong>Document everything:</strong> Comments in code, I/O lists, wiring diagrams</li>
+                    <li><strong>Version control:</strong> Yes, even for PLC code</li>
+                </ol>
+            </section>
+
+            <div class="author-box">
+                <img src="../../assets/images/profile.jpg" alt="Mahdi Ghofran">
+                <div>
+                    <strong>Written by Mahdi Ghofran</strong>
+                    <p style="margin: 0.5rem 0 0 0; color: var(--text-secondary);">
+                        Software engineer with a background in control systems, industrial automation, and PLC programming.
+                    </p>
+                </div>
+            </div>
+        </article>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p>© 2024 By Mahdi Ghofran | مهدی غفران</p>
+            <div class="footer-links">
+                <a href="https://github.com/MahdiGhofran" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                <span>•</span>
+                <a href="https://www.linkedin.com/in/mahdi-ghofran-997658390/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <span>•</span>
+                <a href="https://t.me/mahdi_ghofran" target="_blank"><i class="fab fa-telegram"></i> Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../assets/js/main.js"></script>
+    <script src="../../assets/js/theme.js"></script>
+</body>
+</html>
+
+
+

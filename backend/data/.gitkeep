@@ -1,0 +1,3 @@
+# This file ensures the data directory is tracked by git
+# Actual data files (contacts.json, blog_posts.json) are gitignored
+
